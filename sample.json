@@ -1,0 +1,57 @@
+{
+  "Records": [
+    {
+      "eventID": "demo-1",
+      "eventTime": "2026-04-10T10:03:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "DetachRolePolicy",
+      "userIdentity": {
+        "arn": "arn:aws:iam::111122223333:role/Deployment"
+      },
+      "requestParameters": {
+        "roleName": "OrdersReader",
+        "policyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      }
+    },
+    {
+      "eventID": "demo-2",
+      "eventTime": "2026-04-10T10:02:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "userIdentity": {
+        "arn": "arn:aws:iam::111122223333:role/Deployment"
+      },
+      "requestParameters": {
+        "roleName": "OrdersReader",
+        "policyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      }
+    },
+    {
+      "eventID": "demo-3",
+      "eventTime": "2026-04-10T10:01:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "userIdentity": {
+        "arn": "arn:aws:iam::111122223333:role/Deployment"
+      },
+      "requestParameters": {
+        "roleName": "OrdersReader",
+        "policyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-2",
+      "eventTime": "2026-04-10T10:02:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "userIdentity": {
+        "arn": "arn:aws:iam::111122223333:role/Deployment"
+      },
+      "requestParameters": {
+        "roleName": "OrdersReader",
+        "policyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      }
+    }
+  ]
+}
