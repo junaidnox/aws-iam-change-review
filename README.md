@@ -1,6 +1,6 @@
 # AWS IAM change review
 
-[![Lab checks](https://github.com/junaidnox/aws-iam-change-review/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/junaidnox/aws-iam-change-review/actions/workflows/checks.yml)
+[Local verification · 4 tests](VERIFICATION.md) · [GitHub Actions runs](https://github.com/junaidnox/aws-iam-change-review/actions/workflows/checks.yml)
 
 ```mermaid
 flowchart LR
