@@ -1,5 +1,12 @@
 # AWS IAM change review
 
+[![Lab checks](https://github.com/junaidnox/aws-iam-change-review/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/junaidnox/aws-iam-change-review/actions/workflows/checks.yml)
+
+```mermaid
+flowchart LR
+    CloudTrail --> Deduplicate --> Timeline --> Review
+```
+
 Did a deployment role successfully attach a policy to OrdersReader? This investigation reconstructs a CloudTrail timeline from an out-of-order export with a duplicate record.
 
 ## Run the case
