@@ -25,3 +25,17 @@ class Review(unittest.TestCase):
 
     def test_other_source(self):
         self.assertEqual(list(timeline([{"eventSource": "ec2.amazonaws.com"}])), [])
+
+    def test_invalid_ids_cannot_collapse_unidentified_events(self):
+        for value in (None, "", "  ", False, 42, [], {}):
+            with self.subTest(eventID=value):
+                event = dict(self.events[0], eventID=value)
+                with self.assertRaisesRegex(ValueError, "eventID"):
+                    list(timeline([event, event.copy()]))
+
+    def test_missing_id_reports_original_record_position(self):
+        event = self.events[0].copy()
+        del event["eventID"]
+        unrelated = {"eventSource": "iam.amazonaws.com", "eventName": "ListRoles"}
+        with self.assertRaisesRegex(ValueError, "Record 3.*eventID"):
+            list(timeline([unrelated, self.events[1], event]))

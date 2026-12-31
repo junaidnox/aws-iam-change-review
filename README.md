@@ -1,6 +1,6 @@
 # AWS IAM change review
 
-[Local verification · 4 tests](VERIFICATION.md) · [GitHub Actions runs](https://github.com/junaidnox/aws-iam-change-review/actions/workflows/checks.yml)
+[Local verification · 6 tests](VERIFICATION.md) · [GitHub Actions runs](https://github.com/junaidnox/aws-iam-change-review/actions/workflows/checks.yml)
 
 ```mermaid
 flowchart LR
@@ -32,6 +32,8 @@ Four input rows produce three unique events. The deployment role warrants follow
 
 ## Scope
 
-The script reads the Records array of a single uncompressed CloudTrail JSON file and selects AttachRolePolicy and DetachRolePolicy from IAM. It preserves missing actor or target information as unknown and rejects conflicting copies of the same event. Keep any private exports in the ignored local/ directory.
+The script reads the Records array of a single uncompressed CloudTrail JSON file and selects AttachRolePolicy and DetachRolePolicy from IAM. It preserves missing actor or target information as unknown and rejects conflicting copies of the same event. Each selected event needs a non-blank string `eventID` for deduplication. If an ID is missing or invalid, the script stops and reports the record number in the original array, counting from 1.
+
+Keep any private exports in the ignored local/ directory.
 
 [CloudTrail record fields](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html) · [IAM AttachRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachRolePolicy.html)

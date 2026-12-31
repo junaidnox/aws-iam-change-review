@@ -7,12 +7,14 @@ from datetime import datetime
 
 def timeline(records):
     seen = {}
-    for event in records:
+    for position, event in enumerate(records, start=1):
         if event.get("eventSource") != "iam.amazonaws.com":
             continue
         if event.get("eventName") not in {"AttachRolePolicy", "DetachRolePolicy"}:
             continue
-        key = event["eventID"]
+        key = event.get("eventID")
+        if not isinstance(key, str) or not key.strip():
+            raise ValueError(f"Record {position} requires a non-blank string eventID")
         if key in seen and seen[key] != event:
             raise ValueError(f"Conflicting records for event {key}")
         seen[key] = event
